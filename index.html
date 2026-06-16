@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Network Advantage™ — Playbook</title>
+<meta name="description" content="The Complete Business Development & Networking Playbook for students, recent graduates, and early-career professionals.">
+<style>
+:root{
+  --navy:#0a2540; --ink:#0c1b2a; --blue:#1565d8; --teal:#13b5b1; --teal-dk:#0e918d;
+  --bg:#f4f8fb; --card:#ffffff; --line:#e3edf3; --muted:#5a7184; --text:#16293b;
+  --grad:linear-gradient(135deg,#1565d8 0%,#13b5b1 100%);
+  --shadow:0 8px 30px rgba(13,60,97,.10); --shadow-sm:0 2px 10px rgba(13,60,97,.07);
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.hidden{display:none!important}
+
+/* ---------- PASSWORD GATE ---------- */
+#gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 700px at 70% -10%,#163a63 0%,#0a2540 55%,#071a30 100%);padding:24px}
+.gate-card{width:100%;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px);border-radius:24px;padding:40px 34px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gate-badge{width:64px;height:64px;border-radius:18px;background:var(--grad);margin:0 auto 22px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(19,181,177,.4)}
+.gate-badge svg{width:34px;height:34px}
+.gate-card h1{color:#fff;font-size:1.5rem;letter-spacing:-.4px;margin-bottom:6px}
+.gate-card .tm{color:var(--teal);font-weight:700}
+.gate-card p{color:#aac3da;font-size:.93rem;margin-bottom:24px}
+.gate-card input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#fff;font-size:1rem;outline:none;transition:.2s}
+.gate-card input::placeholder{color:#7f9bb5}
+.gate-card input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(19,181,177,.18)}
+.gate-card button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--grad);color:#fff;
+  font-size:1rem;font-weight:700;letter-spacing:.2px;cursor:pointer;transition:.2s;box-shadow:0 10px 24px rgba(21,101,216,.35)}
+.gate-card button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.gate-err{color:#ff9c9c;font-size:.85rem;margin-top:14px;min-height:18px}
+.gate-foot{color:#6f8aa3;font-size:.74rem;margin-top:22px}
+
+/* ---------- LAYOUT ---------- */
+#app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+#sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--navy);color:#cfe0ee;padding:22px 16px;border-right:1px solid #0c2c4d}
+.brand{display:flex;gap:12px;align-items:center;padding:6px 8px 18px;border-bottom:1px solid #14365c;margin-bottom:14px}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 6px 16px rgba(19,181,177,.35)}
+.brand .logo svg{width:24px;height:24px}
+.brand .name{font-weight:800;color:#fff;font-size:1.02rem;line-height:1.15;letter-spacing:-.2px}
+.brand .name span{color:var(--teal)}
+.brand .sub{font-size:.7rem;color:#7fa0bd;letter-spacing:.3px;text-transform:uppercase;margin-top:2px}
+.search{position:relative;margin:4px 6px 16px}
+.search input{width:100%;padding:11px 12px 11px 36px;border-radius:10px;border:1px solid #1c4063;background:#0d2c4b;color:#eaf3fb;font-size:.88rem;outline:none}
+.search input:focus{border-color:var(--teal)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.6}
+.nav-sec{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:#6f93b4;margin:16px 8px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#bcd2e6;font-size:.86rem;cursor:pointer;transition:.15s;border:1px solid transparent}
+.nav a:hover{background:#0e3050;color:#fff}
+.nav a.active{background:var(--grad);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(21,101,216,.4)}
+.nav a .num{flex:0 0 22px;font-size:.72rem;font-weight:700;opacity:.8}
+.nav a .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#2a557d;flex:0 0 auto}
+.nav a.done .dot{background:var(--teal);box-shadow:0 0 0 3px rgba(19,181,177,.25)}
+.progress-box{margin:14px 6px 6px;padding:12px;background:#0d2c4b;border-radius:12px;border:1px solid #15375a}
+.progress-box .pl{display:flex;justify-content:space-between;font-size:.74rem;color:#9fc0dc;margin-bottom:7px}
+.bar{height:7px;border-radius:6px;background:#10314f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
+
+/* ---------- MAIN ---------- */
+#main{min-width:0}
+.topbar{display:none}
+.hero{position:relative;background:radial-gradient(900px 500px at 85% -30%,#1a4f8a 0%,#0a2540 60%);color:#fff;padding:60px 7vw 50px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:var(--grad);opacity:.18;filter:blur(10px)}
+.hero .tmrk{display:inline-block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:2.6rem;line-height:1.08;letter-spacing:-1px;max-width:14ch;margin-bottom:14px}
+.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:1.08rem;color:#c6dcef;max-width:60ch}
+.hero .aud{margin-top:10px;font-size:.85rem;color:#8fb2d2}
+.hero .tagline{margin-top:26px;display:inline-block;padding:11px 18px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:.9rem;color:#e8f3fd;background:rgba(255,255,255,.04)}
+.wrap{padding:34px 7vw 90px;max-width:1000px}
+.crumb{font-size:.74rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--teal-dk);font-weight:700;margin-bottom:8px}
+.section-h{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
+.section-h h2{font-size:1.9rem;letter-spacing:-.5px;color:var(--navy);line-height:1.15}
+.lead-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--r);
+  padding:20px 22px;margin:18px 0 24px;font-size:1.08rem;color:#26415a;box-shadow:var(--shadow-sm)}
+.lessons{display:grid;gap:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 18px 56px;position:relative;box-shadow:var(--shadow-sm);transition:.18s}
+.lesson:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.lesson .n{position:absolute;left:16px;top:18px;width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;
+  font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lesson h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--teal-dk);margin-bottom:3px}
+.complete-row{margin:30px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{cursor:pointer;border:0;border-radius:11px;padding:13px 20px;font-size:.9rem;font-weight:700;transition:.18s}
+.btn-done{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(21,101,216,.3)}
+.btn-done.is-done{background:#e9f7f6;color:var(--teal-dk);box-shadow:none;border:1px solid #bfe9e7}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn:hover{transform:translateY(-1px)}
+.nextprev{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.nextprev a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow-sm)}
+.nextprev a:hover{box-shadow:var(--shadow)}
+.nextprev .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.nextprev .ttl{font-weight:700;color:var(--navy);font-size:.92rem;margin-top:2px}
+.nextprev .nx{text-align:right}
+
+/* toolkit cards */
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:8px}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow-sm);cursor:pointer;transition:.18s}
+.tk-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#cfe9e8}
+.tk-card .ic{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#e8f1fe,#e3f7f6);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tk-card h3{font-size:1rem;color:var(--navy)}
+.tk-card p{font-size:.83rem;color:var(--muted);margin-top:3px}
+.tool-block{margin-top:18px}
+.plan-col{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.plan-col h4{color:var(--teal-dk);font-size:.92rem;margin-bottom:10px;letter-spacing:.3px}
+.chk{list-style:none;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.chk li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:6px;border:2px solid var(--teal);background:#eafaf9}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);font-size:.86rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:600}
+.tbl td{padding:11px 13px;border-top:1px solid var(--line);color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qlist{counter-reset:q;display:grid;gap:10px}
+.qlist .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px 13px 48px;position:relative;box-shadow:var(--shadow-sm)}
+.qlist .q::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:7px;background:var(--grad);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.logout{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--navy);color:#cfe0ee;border:1px solid #1c4063;border-radius:999px;padding:9px 16px;font-size:.8rem;cursor:pointer;box-shadow:var(--shadow)}
+.logout:hover{background:#0e3050;color:#fff}
+.menu-btn{display:none}
+
+@media(max-width:880px){
+  #app{grid-template-columns:1fr}
+  #sidebar{position:fixed;left:0;top:0;width:84%;max-width:320px;z-index:90;transform:translateX(-105%);transition:.25s;box-shadow:0 0 60px rgba(0,0,0,.5)}
+  #sidebar.open{transform:none}
+  .topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:60}
+  .menu-btn{display:flex;background:#0e3050;border:1px solid #1c4063;color:#fff;border-radius:10px;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+  .topbar .t{font-weight:800;font-size:.95rem}.topbar .t span{color:var(--teal)}
+  .hero h1{font-size:2rem}.hero{padding:40px 6vw 36px}.wrap{padding:24px 6vw 80px}
+  .scrim{position:fixed;inset:0;background:rgba(5,18,33,.55);z-index:80}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="18" cy="8" r="3"/><path d="M22 21v-1a3 3 0 0 0-2-2.8"/></svg>
+    </div>
+    <h1>The Network Advantage<span class="tm">™</span></h1>
+    <p>This playbook is private. Enter your access password to continue.</p>
+    <form id="gateForm" autocomplete="off">
+      <input type="password" id="pw" placeholder="Access password" autofocus>
+      <button type="submit">Unlock Playbook</button>
+    </form>
+    <div class="gate-err" id="gateErr"></div>
+    <div class="gate-foot">Build Relationships · Create Opportunity · Accelerate Your Career</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.6"/><path d="M7 7l4 9M17 7l-4 9"/></svg></div>
+      <div><div class="name">The Network<br><span>Advantage™</span></div><div class="sub">Playbook</div></div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#9fc0dc" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="searchBox" placeholder="Search the playbook…">
+    </div>
+    <div class="progress-box">
+      <div class="pl"><span>Your progress</span><span id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+    <div class="nav-sec">Start Here</div>
+    <nav class="nav" id="navTop"></nav>
+    <div class="nav-sec">Chapters</div>
+    <nav class="nav" id="navChapters"></nav>
+    <div class="nav-sec">Toolkit & Resources</div>
+    <nav class="nav" id="navTools"></nav>
+  </aside>
+
+  <main id="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="t">The Network <span>Advantage™</span></div>
+    </div>
+    <div id="content"></div>
+  </main>
+</div>
+<button class="logout hidden" id="logoutBtn">Lock 🔒</button>
+
+<script>
+const SITE = {
+ "brand": "The Network Advantage",
+ "tm": "\u2122",
+ "subtitle": "The Complete Business Development & Networking Playbook",
+ "audience": "For Students, Recent Graduates & Early-Career Professionals",
+ "tagline": "Build Relationships. Create Opportunity. Accelerate Your Career.",
+ "foreword": {
+  "title": "Foreword",
+  "summary": "The best careers are built through relationships, not applications. This guide teaches the practical skills universities rarely teach: networking, business development, personal branding, relationship management, and influence.",
+  "lessons": [
+   "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+   "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+   "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+   "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+   "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+  ]
+ },
+ "chapters": [
+  {
+   "title": "Chapter 1: Networking is Relationship Building",
+   "summary": "Networking is not collecting contacts. It is creating authentic relationships built on trust, value, and consistency.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 2: Relationship Capital",
+   "summary": "Relationship Capital = Relationships \u00d7 Trust \u00d7 Visibility \u00d7 Consistency. Every opportunity flows through this equation.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 3: The Five Essential Relationship Types",
+   "summary": "Peers, Mentors, Sponsors, Industry Experts, and Connectors. Each serves a unique purpose in career growth.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 4: Building Your Professional Foundation",
+   "summary": "Create a networking CRM, define career goals, identify target industries, and establish a personal development plan.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 5: LinkedIn Mastery",
+   "summary": "Optimize your profile, build a content strategy, create engagement habits, and become discoverable.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 6: Informational Interviews",
+   "summary": "Learn how to request meetings, ask thoughtful questions, and transform conversations into long-term relationships.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 7: Business Development Fundamentals",
+   "summary": "Understand pipelines, prospecting, relationship selling, referrals, and opportunity generation.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 8: Event Networking",
+   "summary": "Prepare, engage, follow up, and maximize every professional event.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 9: Personal Branding",
+   "summary": "Choose a niche, develop expertise, and create visibility through consistent content.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 10: Give Before You Ask",
+   "summary": "The most successful professionals create value first and ask for help later.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 11: AI-Powered Networking",
+   "summary": "Use AI tools to research contacts, draft outreach messages, prepare questions, and manage relationships.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 12: The First 90 Days",
+   "summary": "A step-by-step roadmap to build your network and professional reputation.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  },
+  {
+   "title": "Chapter 13: The 10-Year Career Strategy",
+   "summary": "Learn how relationships compound over time and become a long-term career asset.",
+   "lessons": [
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later.",
+    "Focus on deliberate relationship-building activities. Track progress, follow up consistently, add value, and stay visible. Professionals who invest in relationships early create disproportionate opportunities later."
+   ]
+  }
+ ],
+ "toolkit": [
+  {
+   "id": "plan",
+   "title": "30-60-90 Day Action Plan",
+   "type": "plan",
+   "data": {
+    "Days 1\u201330": [
+     "Create LinkedIn profile",
+     "Build contact tracker",
+     "Connect with 50 alumni",
+     "Schedule 5 informational interviews",
+     "Attend 1 event"
+    ],
+    "Days 31\u201360": [
+     "Publish weekly content",
+     "Add 50 new professional connections",
+     "Join industry associations",
+     "Secure a mentor"
+    ],
+    "Days 61\u201390": [
+     "Develop thought leadership",
+     "Build referral network",
+     "Expand into industry communities",
+     "Create monthly networking rhythm"
+    ]
+   }
+  },
+  {
+   "id": "linkedin",
+   "title": "LinkedIn Profile Blueprint",
+   "type": "blueprint",
+   "data": {
+    "Headline Formula": "Aspiring [Role] | Passionate About [Industry] | Building Expertise in [Skill]",
+    "About Section": "Who you are, what you're learning, what drives you, and where you want to create value."
+   }
+  },
+  {
+   "id": "questions",
+   "title": "20 Informational Interview Questions",
+   "type": "list",
+   "data": [
+    "What does a typical day or week look like in your role?",
+    "How did you get started in this field?",
+    "What skills matter most for success here?",
+    "What do you wish you had known when you started?",
+    "How is the industry changing right now?",
+    "What trends should I be paying attention to?",
+    "What separates strong performers from average ones?",
+    "How do people typically advance in this field?",
+    "What does the career path usually look like?",
+    "Which companies or teams are doing great work here?",
+    "How do you stay current and keep learning?",
+    "What part of the work do you find most rewarding?",
+    "What is the most challenging part of your role?",
+    "How did you build your own professional network?",
+    "Who else would you recommend I speak with?",
+    "What resources, books, or communities do you recommend?",
+    "How should someone my age position themselves?",
+    "What mistakes do early-career people commonly make?",
+    "What would make a candidate stand out to you?",
+    "What advice would you give someone entering this field today?"
+   ]
+  },
+  {
+   "id": "checklist",
+   "title": "Networking Event Checklist",
+   "type": "checklist",
+   "data": {
+    "Before": "Research attendees and speakers.",
+    "During": "Meet three meaningful contacts.",
+    "After": "Follow up within 24 hours."
+   }
+  },
+  {
+   "id": "crm",
+   "title": "Relationship CRM Template",
+   "type": "table",
+   "data": [
+    "Name",
+    "Company",
+    "Role",
+    "Relationship Type",
+    "Last Contact",
+    "Next Action",
+    "Notes"
+   ]
+  },
+  {
+   "id": "scorecard",
+   "title": "Monthly Relationship Scorecard",
+   "type": "list",
+   "data": [
+    "New Relationships",
+    "Reactivated Relationships",
+    "Introductions Made",
+    "Value Added",
+    "Meetings Held",
+    "Opportunities Created"
+   ]
+  },
+  {
+   "id": "templates",
+   "title": "Outreach Templates",
+   "type": "list",
+   "data": [
+    "Alumni Outreach Template",
+    "Mentor Request Template",
+    "Recruiter Introduction Template",
+    "Conference Follow-Up Template",
+    "Thank You Template"
+   ]
+  }
+ ],
+ "pwhash": "cf0577c72f0f3fdf2143692d5fcad0a0e91014cf04364606d18997d60455984f"
+};
+
+/* ---------------- PASSWORD GATE ---------------- */
+const SESSION_KEY='na_unlocked';
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function unlock(){document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');render(location.hash);}
+document.getElementById('gateForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=document.getElementById('pw').value;
+  const h=await sha256(v);
+  if(h===SITE.pwhash){try{sessionStorage.setItem(SESSION_KEY,'1')}catch(e){}; unlock();}
+  else{const er=document.getElementById('gateErr');er.textContent='Incorrect password. Try again.';document.getElementById('pw').select();}
+});
+try{if(sessionStorage.getItem(SESSION_KEY)==='1') unlock();}catch(e){}
+document.getElementById('logoutBtn').addEventListener('click',()=>{try{sessionStorage.removeItem(SESSION_KEY)}catch(e){};location.reload();});
+
+/* ---------------- PROGRESS (localStorage) ---------------- */
+const DONE_KEY='na_done';
+function getDone(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'[]')}catch(e){return[]}}
+function setDone(a){try{localStorage.setItem(DONE_KEY,JSON.stringify(a))}catch(e){}}
+function toggleDone(id){let d=getDone();d.includes(id)?d=d.filter(x=>x!==id):d.push(id);setDone(d);updateProgress();buildNav();}
+function updateProgress(){
+  const total=SITE.chapters.length;const done=getDone().filter(id=>id.startsWith('chapter-')).length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progPct').textContent=pct+'%';
+}
+
+/* ---------------- ROUTING / NAV ---------------- */
+const slug=t=>t.toLowerCase().replace(/chapter\s*(\d+):?\s*/,'chapter-$1-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function chId(i){return 'chapter-'+(i+1);}
+function buildNav(){
+  const done=getDone();
+  // top
+  document.getElementById('navTop').innerHTML=
+    navLink('foreword','Foreword','', '★')+navLink('toolkit','Toolkit Overview','','◆');
+  // chapters
+  document.getElementById('navChapters').innerHTML=SITE.chapters.map((c,i)=>{
+    const id=chId(i);const t=c.title.replace(/Chapter \d+: /,'');
+    return `<a data-route="${id}" class="${cur===id?'active':''} ${done.includes(id)?'done':''}"><span class="num">${i+1}</span><span>${t}</span><span class="dot"></span></a>`;
+  }).join('');
+  // tools
+  document.getElementById('navTools').innerHTML=SITE.toolkit.map(t=>
+    `<a data-route="tool-${t.id}" class="${cur==='tool-'+t.id?'active':''}"><span>${t.title}</span></a>`).join('');
+  document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>{location.hash=a.dataset.route;closeMenu();});
+  // re-mark active for top links
+  document.querySelectorAll('#navTop a, #navTools a').forEach(a=>a.classList.toggle('active',a.dataset.route===cur));
+}
+function navLink(route,label,cls,icon){return `<a data-route="${route}" class="${cur===route?'active':''}"><span class="num">${icon||''}</span><span>${label}</span></a>`;}
+
+let cur='foreword';
+function render(hash){
+  const r=(hash||'').replace('#','')||'foreword';cur=r;
+  const el=document.getElementById('content');
+  if(r==='foreword') el.innerHTML=renderForeword();
+  else if(r==='toolkit') el.innerHTML=renderToolkitOverview();
+  else if(r.startsWith('tool-')) el.innerHTML=renderTool(r.slice(5));
+  else if(r.startsWith('chapter-')){const i=parseInt(r.split('-')[1])-1;el.innerHTML=renderChapter(i);}
+  else el.innerHTML=renderForeword();
+  buildNav();updateProgress();window.scrollTo(0,0);bindContent();
+}
+window.addEventListener('hashchange',()=>render(location.hash));
+
+/* ---------------- VIEWS ---------------- */
+function heroFor(crumb,title,lead){
+  return `<section class="hero"><span class="tmrk">${crumb}</span><h1>${title}</h1><p class="lead">${lead}</p></section>`;
+}
+function renderForeword(){
+  const f=SITE.foreword;
+  return `<section class="hero">
+      <span class="tmrk">The Network Advantage™ Playbook</span>
+      <h1>Your career is built on <span class="hl">relationships</span>, not applications.</h1>
+      <p class="lead">${SITE.subtitle}. ${SITE.audience}.</p>
+      <div class="tagline">${SITE.tagline}</div>
+    </section>
+    <div class="wrap">
+      <div class="crumb">Foreword</div>
+      <div class="lead-card">${f.summary}</div>
+      <div class="lessons">${f.lessons.map((l,i)=>lessonCard(i,l)).join('')}</div>
+      <div class="nextprev"><span></span>
+        <a data-go="chapter-1" class="nx"><div class="lbl">Next</div><div class="ttl">Chapter 1 · ${SITE.chapters[0].title.replace(/Chapter \d+: /,'')} →</div></a>
+      </div>
+    </div>`;
+}
+function lessonCard(i,txt){return `<div class="lesson"><div class="n">${i+1}</div><h4>Key Lesson ${i+1}</h4><div>${txt}</div></div>`;}
+function renderChapter(i){
+  const c=SITE.chapters[i];const id=chId(i);const done=getDone().includes(id);
+  const num=i+1;const ttl=c.title.replace(/Chapter \d+: /,'');
+  const prev=i>0?`<a data-go="chapter-${i}"><div class="lbl">Previous</div><div class="ttl">← Ch ${i} · ${SITE.chapters[i-1].title.replace(/Chapter \d+: /,'')}</div></a>`:`<a data-go="foreword"><div class="lbl">Previous</div><div class="ttl">← Foreword</div></a>`;
+  const next=i<SITE.chapters.length-1?`<a data-go="chapter-${i+2}" class="nx"><div class="lbl">Next</div><div class="ttl">Ch ${i+2} · ${SITE.chapters[i+1].title.replace(/Chapter \d+: /,'')} →</div></a>`:`<a data-go="toolkit" class="nx"><div class="lbl">Next</div><div class="ttl">Toolkit & Resources →</div></a>`;
+  return heroFor(`Chapter ${num}`,ttl,c.summary)+
+    `<div class="wrap">
+      <div class="crumb">Chapter ${num} of ${SITE.chapters.length}</div>
+      <div class="lead-card">${c.summary}</div>
+      <div class="lessons">${c.lessons.map((l,k)=>lessonCard(k,l)).join('')}</div>
+      <div class="complete-row">
+        <button class="btn btn-done ${done?'is-done':''}" data-done="${id}">${done?'✓ Completed':'Mark chapter complete'}</button>
+      </div>
+      <div class="nextprev">${prev}${next}</div>
+    </div>`;
+}
+function renderToolkitOverview(){
+  const cards=SITE.toolkit.map(t=>`<div class="tk-card" data-go="tool-${t.id}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1565d8" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>${t.title}</h3><p>${tkSub(t.type)}</p></div>`).join('');
+  return heroFor('Toolkit & Resources','Templates, checklists & action plans','Everything you need to put the playbook into practice — copy, adapt, and reuse.')+
+    `<div class="wrap"><div class="crumb">Toolkit Overview</div><div class="tk-grid">${cards}</div></div>`;
+}
+function tkSub(t){return {plan:'Day-by-day roadmap',blueprint:'Profile formulas',list:'Reusable checklist',checklist:'Before · during · after',table:'Tracking template'}[t]||'Resource';}
+function renderTool(id){
+  const t=SITE.toolkit.find(x=>x.id===id);if(!t)return renderToolkitOverview();
+  let body='';
+  if(t.type==='plan'){body=Object.entries(t.data).map(([k,v])=>`<div class="plan-col"><h4>${k}</h4><ul class="chk">${v.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');}
+  else if(t.type==='blueprint'){body=Object.entries(t.data).map(([k,v])=>`<div class="plan-col"><h4>${k}</h4><div>${v}</div></div>`).join('');}
+  else if(t.type==='checklist'){body=Object.entries(t.data).map(([k,v])=>`<div class="plan-col"><h4>${k}</h4><div>${v}</div></div>`).join('');}
+  else if(t.type==='table'){body=`<table class="tbl"><thead><tr>${t.data.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody><tr>${t.data.map(()=>'<td>&nbsp;</td>').join('')}</tr><tr>${t.data.map(()=>'<td>&nbsp;</td>').join('')}</tr><tr>${t.data.map(()=>'<td>&nbsp;</td>').join('')}</tr></tbody></table><p class="note">Copy this structure into a spreadsheet to track every relationship.</p>`;}
+  else if(t.type==='list'){
+    if(id==='questions'){body=`<div class="qlist">${t.data.map(q=>`<div class="q">${q}</div>`).join('')}</div>`;}
+    else{body=`<div class="plan-col"><ul class="chk">${t.data.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;}
+  }
+  return heroFor('Toolkit',t.title,tkSub(t.type))+`<div class="wrap"><div class="crumb"><a data-go="toolkit">Toolkit</a> · ${t.title}</div><div class="tool-block">${body}</div></div>`;
+}
+
+/* ---------------- INTERACTIONS ---------------- */
+function bindContent(){
+  document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>location.hash=e.dataset.go);
+  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{toggleDone(b.dataset.done);render(location.hash);});
+}
+/* search */
+document.getElementById('searchBox').addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();
+  if(!q){buildNav();return;}
+  const hits=[];
+  SITE.chapters.forEach((c,i)=>{const blob=(c.title+' '+c.summary+' '+c.lessons.join(' ')).toLowerCase();if(blob.includes(q))hits.push({r:chId(i),t:'Ch '+(i+1)+' · '+c.title.replace(/Chapter \d+: /,'')});});
+  if(('foreword '+SITE.foreword.summary).toLowerCase().includes(q))hits.unshift({r:'foreword',t:'Foreword'});
+  SITE.toolkit.forEach(t=>{if((t.title+' '+JSON.stringify(t.data)).toLowerCase().includes(q))hits.push({r:'tool-'+t.id,t:t.title});});
+  document.getElementById('navChapters').innerHTML=hits.length?hits.map(h=>`<a data-route="${h.r}"><span>${h.t}</span></a>`).join(''):'<a style="opacity:.6">No matches</a>';
+  document.getElementById('navTop').innerHTML='';document.getElementById('navTools').innerHTML='';
+  document.querySelectorAll('#navChapters a').forEach(a=>a.onclick=()=>{location.hash=a.dataset.route;this.value='';buildNav();closeMenu();});
+});
+/* mobile menu */
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');const s=document.querySelector('.scrim');if(s)s.remove();}
+document.getElementById('menuBtn')&&(document.getElementById('menuBtn').onclick=()=>{
+  const sb=document.getElementById('sidebar');sb.classList.add('open');
+  const sc=document.createElement('div');sc.className='scrim';sc.onclick=closeMenu;document.body.appendChild(sc);
+});
+</script>
+</body>
+</html>
